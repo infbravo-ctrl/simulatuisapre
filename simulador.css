@@ -108,3 +108,57 @@ input:focus,select:focus{border-color:var(--verde);outline:none}
 .cookies .ck-no{background:transparent;color:#DDEBE6;border:1px solid #4A6A66}
 .cookies .ck-si{background:#7FD6BD;color:var(--tinta)}
 .hp{position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;border:0!important;margin:0!important;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* ── Tarjetas nuevas (18-12-2026): prioridades ganadas, clínica, beneficios ── */
+.ticket .badge-top{top:-12px;font-size:12px;padding:4px 12px;background:var(--tinta);color:#fff}
+.ticket .badge-top.badge-mejor{background:#FFC83D;color:#0B2545;font-weight:800}
+.tk-sec{padding:13px 20px;border-bottom:1px dashed var(--linea)}
+.tk-lbl{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gris);margin:0 0 6px}
+.tk-prio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;font-size:13px}
+.tk-prio div{display:flex;gap:6px;align-items:center}
+.tk-prio .si{font-weight:700;color:var(--tinta)}
+.tk-prio .no{color:var(--gris)}
+.tk-donde{background:var(--papel)}
+.tk-donde-t{font-size:14.5px;font-weight:700;line-height:1.35}
+.tk-donde-s{font-size:13px;color:var(--gris);margin-top:3px;line-height:1.4}
+.tk-link{background:none;border:0;padding:8px 0 2px;font:inherit;font-size:13.5px;font-weight:700;color:var(--tinta);text-decoration:underline;cursor:pointer;min-height:36px}
+.tk-destaca{font-size:14px;line-height:1.42}
+.tk-benef{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;background:#FFF4CF;border:1.5px solid #FFC83D;border-radius:10px;padding:11px 14px;font:inherit;font-size:14px;font-weight:700;color:var(--tinta);cursor:pointer;text-align:left;transition:background .15s,transform .15s}
+.tk-benef:hover{background:#FFE9A8;transform:translateY(-1px)}
+.tk-benef span:first-of-type{flex:1}
+.tk-benef .flecha{font-size:22px;line-height:1}
+.tk-datos2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 20px 4px;font-size:13px;color:var(--gris)}
+.tk-datos2 b{color:var(--tinta)}
+.tk-cta{display:flex;flex-direction:column;gap:10px}
+.btn-borde{background:#fff;color:var(--tinta);border:1.5px solid var(--tinta)}
+.btn-borde:hover{background:var(--papel)}
+.buscar-box{margin-top:26px;background:var(--tinta);color:#fff;border-radius:16px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.buscar-box .bb-t{font-size:20px;font-weight:700}
+.buscar-box .bb-s{font-size:15px;color:#DCEEF8;margin-top:4px;max-width:62ch;line-height:1.45}
+.buscar-box .bb-btn{flex:none;background:#FFC83D;color:#0B2545;border:0;border-radius:10px;padding:14px 22px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.chips-clinica{margin-top:10px}
+.chips-clinica .chip{font-size:13px;padding:7px 12px}
+/* Ventana de beneficios: hoja que sube en celular, ventana centrada en computador */
+.benef-fondo{position:fixed;inset:0;z-index:1000;background:rgba(11,37,69,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.benef-fondo[hidden]{display:none}
+.benef-hoja{background:#fff;color:var(--tinta);border-radius:18px;width:100%;max-width:460px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px -20px rgba(11,37,69,.5)}
+.benef-asa{display:none;width:44px;height:5px;background:var(--linea);border-radius:3px;margin:10px auto 0}
+.benef-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 22px 8px}
+.benef-cab h3{margin:2px 0 0;font-size:21px}
+.benef-x{flex:none;width:44px;height:44px;border:1px solid var(--linea);border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.benef-cuerpo{overflow:auto;padding:0 22px}
+.benef-dest{background:#FFF4CF;border-radius:12px;padding:12px 14px;margin:6px 0 4px}
+.benef-dest b{display:block;font-size:15px;margin-top:2px}
+.benef-dest p{margin:4px 0 0;font-size:13.5px;line-height:1.45}
+.benef-it{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.benef-it svg{flex:none;margin-top:1px}
+.benef-it b{display:block;font-size:14.5px}
+.benef-it span{font-size:13px;color:var(--gris);line-height:1.4}
+.benef-nota{font-size:12px;color:var(--gris);line-height:1.45;margin:10px 0 12px}
+.benef-pie{display:flex;flex-direction:column;gap:8px;padding:12px 22px 20px;border-top:1px solid var(--linea)}
+@media(max-width:600px){
+  .benef-fondo{align-items:flex-end;padding:0}
+  .benef-hoja{max-width:none;border-radius:20px 20px 0 0;max-height:90vh}
+  .benef-asa{display:block}
+  .buscar-box{padding:20px}
+}
