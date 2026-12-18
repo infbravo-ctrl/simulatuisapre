@@ -162,3 +162,63 @@ input:focus,select:focus{border-color:var(--verde);outline:none}
   .benef-asa{display:block}
   .buscar-box{padding:20px}
 }
+
+/* ── Columna "Así se ve tu informe" (portada y Compara isapres, solo computador) ── */
+@media(min-width:901px){
+  section.hero.envoltura{grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"txt guia" "sim guia"}
+  section.hero .h-guia.h-informe{align-self:stretch;display:flex;flex-direction:column;padding-top:4px}
+}
+.hi-lbl{margin:0 0 10px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.hoja{flex:1;position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linea);border-radius:6px 24px 6px 6px;padding:22px 22px 18px;box-shadow:0 22px 44px -24px rgba(11,37,69,.45)}
+.hoja::after{content:"";position:absolute;top:-1px;right:-1px;width:24px;height:24px;background:linear-gradient(225deg,#F4F8FC 50%,#D6E2EE 50%);border-radius:0 24px 0 0}
+.hoja-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-right:12px}
+.hoja-marca{display:flex;align-items:center;gap:7px;font-weight:800;font-size:15px;color:var(--tinta)}
+.hoja-folio{font-size:11.5px;font-weight:700;letter-spacing:.05em;background:#FFF4CF;color:#6E4E00;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.hoja-barra{height:6px;background:var(--linea);border-radius:3px;margin:16px 0 6px;overflow:hidden}
+.hoja-barra i{display:block;height:6px;width:0;background:#FFC83D;transition:width .4s ease}
+.hoja-estado{margin:0;font-size:12.5px;color:var(--gris)}
+.hoja-partes{list-style:none;margin:12px 0 0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.hoja-partes li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--linea)}
+.hoja-partes .hp-ic{flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--papel);border:1.5px dashed #9FB3CB;color:var(--gris);transition:background .3s,color .3s}
+.hoja-partes b{display:block;font-size:14.5px;color:var(--gris)}
+.hoja-partes .hp-v{display:block;font-size:13.5px;line-height:1.4;margin-top:2px;color:var(--gris)}
+.hoja-partes li.lista .hp-ic{background:var(--tinta);border:1.5px solid var(--tinta);color:#fff}
+.hoja-partes li.lista b{color:var(--tinta)}
+.hoja-partes li.lista .hp-v{color:var(--tinta)}
+.hoja-partes li.lista .hp-v strong{font-weight:800}
+.hoja-cta{display:block;text-align:center;margin:6px 0 4px;background:#FFC83D;color:#0B2545;font-weight:800;font-size:14.5px;padding:12px;border-radius:10px;text-decoration:none}
+.hoja-cta[hidden]{display:none}
+.hoja-pie{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding-top:12px;border-top:1px solid var(--linea);font-size:12.5px;color:var(--gris)}
+.hoja-pie b{color:var(--tinta)}
+.h-informe .dato{margin:12px 2px 0!important;padding-top:0!important;border-top:0!important;font-size:12px}
+@media(prefers-reduced-motion:reduce){.hoja-barra i,.hoja-partes .hp-ic{transition:none}}
+
+/* ── Compara isapres: lo que te da cada isapre por ser afiliado ── */
+.bi-sec{padding-top:40px;padding-bottom:10px}
+.bi-sec h2{margin:0;font-size:clamp(26px,3vw,36px);font-weight:800;font-stretch:92%;line-height:1.1;color:var(--tinta)}
+.bi-sec h2 mark{background:#FFC83D;color:inherit;padding:0 6px}
+.bi-sec .bi-intro{margin:8px 0 0;font-size:16px;color:var(--gris);max-width:70ch}
+.bi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.bi-tile{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.bi-tile .bi-is{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.bi-tile h3{margin:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--tinta)}
+.bi-tile p{margin:0;font-size:13.5px;color:var(--gris);line-height:1.42}
+.bi-tile .tk-benef{margin-top:auto}
+.bi-tile.bi-cta{background:var(--tinta);border-color:var(--tinta);justify-content:center}
+.bi-tile.bi-cta h3{color:#fff;font-size:19px}
+.bi-tile.bi-cta p{color:#DCEEF8}
+.bi-tile.bi-cta a{margin-top:6px;text-align:center;background:#FFC83D;color:#0B2545;font-weight:800;font-size:15px;padding:12px;border-radius:10px;text-decoration:none}
+.bi-nota{margin:14px 0 0;font-size:12.5px;color:var(--gris)}
+@media(max-width:1000px){.bi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bi-grid{grid-template-columns:1fr}}
+/* Ajustes: anula el estilo antiguo de la lista numerada y mantiene la hoja dentro del alto del simulador */
+@media(min-width:901px){section.hero.envoltura{grid-template-rows:auto 1fr}}
+.h-guia.h-informe .hoja-partes li{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--gris);padding:11px 0}
+.h-guia.h-informe .hoja-partes li b{display:block;width:auto;height:auto;background:none;border-radius:0;font-size:14.5px;font-weight:700;color:var(--gris);line-height:1.3}
+.h-guia.h-informe .hoja-partes li.lista b{color:var(--tinta)}
+.h-guia.h-informe .hoja-partes li > div{min-width:0}
+.hoja{padding:18px 20px 14px}
+.hoja-marca{white-space:nowrap;font-size:14.5px}
+.hoja-folio{font-size:11px}
+.hoja-barra{margin:14px 0 6px}
+.hoja-cta{padding:10px;font-size:14px}

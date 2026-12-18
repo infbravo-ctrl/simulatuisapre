@@ -313,14 +313,24 @@ h1 em{font-style:normal}
     <!-- Simulador: lo dibuja /simulador.js (el mismo archivo para todo el sitio) -->
     <div data-sti="ficha"></div>
   </div>
-  <aside class="h-guia" aria-label="Lo que te preguntamos">
-    <h2>Lo que te preguntamos</h2>
-    <ol>
-      <li><b>1</b> Tu sueldo</li>
-      <li><b>2</b> Tu edad y tus cargas</li>
-      <li><b>3</b> Tu región</li>
-      <li><b>4</b> Qué te importa más</li>
-    </ol>
+  <aside class="h-guia h-informe" aria-label="Así se ve tu informe">
+    <p class="hi-lbl">Así se ve tu informe</p>
+    <div class="hoja" id="hojaInforme">
+      <div class="hoja-cab">
+        <span class="hoja-marca"><svg width="26" height="20" viewBox="0 0 48 36" aria-hidden="true"><path d="M2.0 21.7 L4.0 19.5 L6.1 22.5 L9.5 16.6 L11.0 22.2 L20.1 28.0 L26.7 14.4 L29.4 20.1 L31.6 14.8 L34.1 15.5 L41.0 6.0 L42.1 9.5 L46.0 9.5 L46 34 L2 34 Z" fill="#0B2545"/></svg>Informe gratis</span>
+        <span class="hoja-folio" id="hojaFolio">STI-····</span>
+      </div>
+      <div class="hoja-barra" aria-hidden="true"><i id="hojaBarra"></i></div>
+      <p class="hoja-estado" id="hojaEstado">Se completa mientras simulas</p>
+      <ol class="hoja-partes">
+        <li data-parte="plan"><span class="hp-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M3 15l4-5 3 3 3-5 4 7z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><div><b>Tu plan</b><span class="hp-v">— Se completa en el paso 1</span></div></li>
+        <li data-parte="donde"><span class="hp-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 18s-6-5.2-6-9.5a6 6 0 0 1 12 0C16 12.8 10 18 10 18z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><div><b>Dónde te atiendes</b><span class="hp-v">— Se completa en el paso 3</span></div></li>
+        <li data-parte="benef"><span class="hp-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><rect x="2.5" y="7" width="15" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 10.5h15M10 7v10.5M10 7c-1.5-3.5-5.5-3.5-5 0M10 7c1.5-3.5 5.5-3.5 5 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><div><b>Beneficios de tu isapre</b><span class="hp-v">— Se completa al ver tus planes</span></div></li>
+        <li data-parte="firmar"><span class="hp-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M5 2.5h7l3 3v12H5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10h5M7.5 13h5" stroke="currentColor" stroke-width="1.6"/></svg></span><div><b>Antes de firmar</b><span class="hp-v">— Lo que debes saber de tu plan</span></div></li>
+      </ol>
+      <a class="hoja-cta" id="hojaCta" href="#resultados" hidden>Elige tu plan y pide tu informe ↓</a>
+      <p class="hoja-pie"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 14.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Revisado por el <b>Equipo SimulaTuIsapre</b></p>
+    </div>
     <p class="dato">Fuente de datos: Superintendencia de Salud · planes en venta a <b class="periodo-dyn">octubre 2026</b> · <a href="https://www.superdesalud.gob.cl/tax-biblioteca-digital/datos-abiertos-de-isapres-6988/" target="_blank" rel="noopener">verificar origen ↗</a></p>
   </aside>
   <div class="h-conf"><ul class="puntos">
@@ -342,7 +352,7 @@ h1 em{font-style:normal}
     <div class="como">
       <button type="button" data-ir="simular"><i>Paso 1</i><b>Simula en 1 minuto</b><p>Tu renta, las edades de quienes entran al plan y tu región. Ves al tiro los planes que caben en tu 7%, sin registro.</p></button>
       <button type="button" data-ir="elegir"><i>Paso 2</i><b>Elige el plan que te interesa</b><p>Deja tu nombre y tu WhatsApp. Recibes un folio para seguir tu solicitud.</p></button>
-      <button type="button" data-ir="informe"><i>Paso 3</i><b>Recibe tu informe</b><p>Te escribimos por WhatsApp o correo con un informe sobre tu caso: clínicas en convenio, topes y letra chica. Respondemos dentro del día hábil.</p></button>
+      <button type="button" data-ir="informe"><i>Paso 3</i><b>Recibe tu informe</b><p>Te escribimos por WhatsApp o correo con un informe sobre tu caso: en qué clínicas te cubre, cuánto te cubre y qué beneficios ganas por ser afiliado. Respondemos dentro del día hábil.</p></button>
     </div>
   </div>
 </section>
@@ -368,7 +378,7 @@ h1 em{font-style:normal}
     <div class="m-card"><div class="num">01 · Origen</div><h3>Datos del regulador, no de las isapres</h3><p>Usamos el Archivo Maestro de Planes Complementarios que las isapres están obligadas a reportar a la Superintendencia de Salud. Corte: <span class="periodo-dyn">octubre 2026</span>.</p><a href="https://www.superdesalud.gob.cl/tax-biblioteca-digital/datos-abiertos-de-isapres-6988/" target="_blank" rel="noopener">Descarga tú mismo el archivo ↗</a></div>
     <div class="m-card"><div class="num">02 · Filtro</div><h3>Solo planes que hoy se venden</h3><p><span id="txtTotal">De los 59.273 planes registrados</span> en la Superintendencia, filtramos solo los <b>en comercialización</b>, individuales, de las 7 isapres abiertas (Banmédica, Colmena, Consalud, Cruz Blanca, Nueva Masvida, Vida Tres y Esencial): <span id="nPlanes2">2.763</span> planes comparables.</p></div>
     <div class="m-card"><div class="num">03 · Precio</div><h3>Precio total, con GES</h3><p>Precio = precio base (UF) × suma de factores de tu grupo familiar (Circular IF/N°343) + prima GES de la isapre por cada persona, al valor UF del día. Tu sexo no influye.</p></div>
-    <div class="m-card"><div class="num">04 · Límites</div><h3>Lo que este simulador no sabe</h3><p>Preexistencias, convenios vigentes con clínicas y promociones puntuales no están en los datos públicos. Por eso el precio es referencial y la asesoría humana existe.</p></div>
+    <div class="m-card"><div class="num">04 · Clínicas</div><h3>Clínicas y beneficios</h3><p>Las clínicas y beneficios vienen de los sitios de cada isapre (revisados en diciembre de 2026). El porcentaje exacto en cada clínica está en el PDF del plan: por eso lo revisamos en tu informe.</p></div>
   </div>
 </section>
 
@@ -549,7 +559,7 @@ h1 em{font-style:normal}
 
   const renderBase = render;
   render = function(){ renderBase.apply(this, arguments); alcance(); };
-  document.getElementById('alcance').addEventListener('click', e=>{
+  document.getElementById('alcance')?.addEventListener('click', e=>{
     if(ranking.length){ e.stopPropagation(); document.getElementById('resultados').scrollIntoView({behavior:'instant'}); }
   }, true);
 })();

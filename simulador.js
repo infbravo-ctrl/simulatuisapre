@@ -161,6 +161,7 @@ $('#renta').addEventListener('input', e=>{
   $('#calc7').innerHTML = estado.renta
     ? `Tu 7% para salud: <b>${fmt(siete())}</b> mensuales para salud` + (estado.renta > TOPE_IMPONIBLE_UF*UF ? ' (tope legal: 6,3 UF)' : '')
     : 'Tu 7% para salud: <b>—</b>';
+  hojaInforme();
 });
 
 /* Edad: solo números */
@@ -184,6 +185,7 @@ function agregarCarga(){
 
 /* Regiones */
 REGIONES.forEach(r=>{ const o=document.createElement('option'); o.value=r.i; o.textContent=r.n; if(r.i===13)o.selected=true; $('#region').appendChild(o); });
+$('#region').addEventListener('change', ()=>hojaInforme());
 
 /* Selección de un solo chip (prioridad obligatoria; previsión opcional y se puede desmarcar) */
 function chipsUnicos(id, clave, opcional){
@@ -265,6 +267,7 @@ function irPaso(n){
   marca('paso_'+n);
   document.querySelectorAll('.paso').forEach(p=>p.classList.toggle('oculto', p.dataset.paso != n));
   document.querySelectorAll('.paso-dot').forEach(d=>d.classList.toggle('on', +d.dataset.p <= n));
+  hojaInforme();
 }
 
 /* Motor de comparación: precio total = plan (base × factores) + GES (prima × personas) */
@@ -392,8 +395,45 @@ function render(){
     w.innerHTML = '<p style="color:var(--gris)">Con ese presupuesto no encontramos planes individuales en tu región dentro de un rango razonable. Fonasa más un seguro complementario puede ser tu mejor opción — pide la asesoría gratuita y lo vemos contigo, sin costo.</p>';
   }
   if(planInteres) mostrarPlanSel();
+  hojaInforme();
 }
 function verMas(){ mostrados += 3; render(); marca('ver_mas'); }
+
+
+/* ── Hoja "Así se ve tu informe" (columna derecha en computador): se completa con cada paso ── */
+function clinicasEn(region){
+  const s = new Set();
+  Object.keys(ISAPRES_INFO).forEach(i=>{ const r = redDe(i, region); (region===13 ? r.rm : r.region).forEach(c=>s.add(c)); });
+  return s.size;
+}
+function hojaInforme(){
+  const h = $('#hojaInforme'); if(!h) return;
+  $('#hojaFolio').textContent = FOLIO;
+  let n = 0;
+  const parte = (k, lista, html)=>{
+    const li = h.querySelector(`[data-parte="${k}"]`); if(!li) return;
+    const v = li.querySelector('.hp-v');
+    if(li.dataset.pend === undefined) li.dataset.pend = v.textContent;
+    li.classList.toggle('lista', !!lista);
+    if(lista){ v.innerHTML = html; n++; } else v.textContent = li.dataset.pend;
+  };
+  const hay = ranking.length > 0, caben = ranking.filter(p=>p.dentro).length;
+  parte('plan', estado.renta >= 100000,
+    `Tu 7%: <strong>${fmt(siete())}</strong> al mes` + (hay && caben ? ` · <strong>${caben.toLocaleString('es-CL')}</strong> planes caben en tu 7%` : ''));
+  const reg = +($('#region') ? $('#region').value : 13), nomReg = (REGIONES.find(r=>r.i===reg)||{}).n || '';
+  const nc = clinicasEn(reg), nRM = clinicasEn(13);
+  parte('donde', pasoMax >= 4,
+    reg === 13 ? `Región Metropolitana: <strong>${nRM} clínicas</strong> en la red de las isapres`
+    : nc ? `${nomReg}: <strong>${nc} ${nc===1?'clínica':'clínicas'}</strong> en la red de las isapres, y ${nRM} más en Santiago`
+    : `${nomReg}: te mostramos la red de cada isapre, con <strong>${nRM} clínicas</strong> en Santiago`);
+  const isas = [...new Set(ranking.slice(0,3).map(p=>p.i))];
+  const nb = isas.reduce((a,i)=> a + ((ISAPRES_INFO[i]||{}).lista||[]).length + 1, 0);
+  parte('benef', hay, `De ${isas.join(isas.length>2 ? ', ' : ' y ').replace(/, ([^,]*)$/, ' y $1')}: <strong>${nb} beneficios</strong> por ser afiliado`);
+  parte('firmar', hay, 'Desde cuándo te cubre y qué poner en tu declaración de salud');
+  $('#hojaBarra').style.width = (n*25) + '%';
+  $('#hojaEstado').textContent = n === 0 ? 'Se completa mientras simulas' : n < 4 ? `${n} de 4 partes listas` : 'Listo: elige tu plan y pídelo gratis';
+  $('#hojaCta').hidden = n < 4;
+}
 
 /* Prioridades que gana cada una de las 3 tarjetas (comparando solo entre esas 3) y su nombre */
 function calcularGanadas(tres, tope7){
@@ -423,8 +463,8 @@ function calcularGanadas(tres, tope7){
 
 /* Ventana con todos los beneficios de la isapre */
 let benefIx = null;
-function abrirBeneficios(ix){
-  const p = ranking[ix]; if(!p) return;
+function abrirBeneficios(ix, isapreSola){
+  const p = isapreSola ? {i:isapreSola, n:'Por ser afiliado'} : ranking[ix]; if(!p) return;
   const info = ISAPRES_INFO[p.i] || {}; benefIx = ix;
   const destaca = (p.i==='Colmena' && /BLUE/i.test(p.n) && info.destacaBlue) ? info.destacaBlue : info.destaca;
   let m = $('#stiBenef');
@@ -445,13 +485,20 @@ function abrirBeneficios(ix){
       ${(info.lista||[]).map(([a,b])=>`<div class="benef-it">${ok}<div><b>${a}</b><span>${b}</span></div></div>`).join('')}
       <p class="benef-nota">Beneficios informados por ${p.i} en ${INFO_REVISADA} por ser afiliado. La isapre puede cambiarlos.</p>
     </div>
-    <div class="benef-pie">
-      <button class="btn btn-borde" onclick="pedir(benefIx,'quiero','beneficios')">Quiero este plan</button>
-      <button class="btn btn-verde" onclick="pedir(benefIx,'informe','beneficios')">Pedir mi informe gratis</button>
+    <div class="benef-pie">${isapreSola
+      ? `<button class="btn btn-verde" onclick="simularDesdeBeneficios()">Simula y compara tus 3 mejores planes →</button>`
+      : `<button class="btn btn-borde" onclick="pedir(benefIx,'quiero','beneficios')">Quiero este plan</button>
+      <button class="btn btn-verde" onclick="pedir(benefIx,'informe','beneficios')">Pedir mi informe gratis</button>`}
     </div></div>`;
   m.hidden = false; document.body.style.overflow = 'hidden';
   setTimeout(()=>{ const x = m.querySelector('.benef-x'); x && x.focus(); }, 50);
   marca('abrio_beneficios');
+}
+function abrirBeneficiosIsapre(nombre){ abrirBeneficios(null, nombre); }
+function simularDesdeBeneficios(){
+  cerrarBeneficios();
+  $('#simulador').scrollIntoView({behavior:'smooth', block:'start'});
+  if(!estado.renta) setTimeout(()=>$('#renta').focus({preventScroll:true}), 450);
 }
 function cerrarBeneficios(){ const m = $('#stiBenef'); if(m){ m.hidden = true; } document.body.style.overflow = ''; }
 
@@ -771,3 +818,6 @@ $('#leadForm').addEventListener('submit', e=>{
   $('#doneCuando').textContent = cuandoRespondemos() + ' Si tienes alguna pregunta, escríbela en el mismo WhatsApp.';
   $('#leadForm').hidden = true; $('#leadDone').hidden = false;
 });
+
+/* Hoja del informe: estado inicial (folio) */
+hojaInforme();
