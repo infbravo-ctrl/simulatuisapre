@@ -91,6 +91,12 @@ const ISAPRES_INFO = {
     destaca:{t:'Vínculo preferente con Clínica Alemana', d:'Nutricionista sin límite de veces en Clínica Alemana y telemedicina con especialistas de la Alemana con 10% extra de cobertura sobre tu plan.'},
     lista:[['40% de descuento en Alemana Sport','Evaluación deportiva, masajes y planes de entrenamiento.'],['Reembolso en canchas deportivas','Con Easycancha.'],['Ópticas','Beneficios en Schilling, Place Vendôme, GMO, Econópticas y Ray-Ban.'],['Dental','Descuentos en Clínica Everest, RedSalud Dental y EOC.'],['Descuentos en Salcobrand','Permanentes, en todo el país.']]}
 };
+/* Texto corto del destacado para la tarjeta (el completo va en la ventana de beneficios) */
+const DESTACA_CORTO = {'Banmédica':'Consulta gratis al año, descuentos y chequeos para ellos.','Vida Tres':'Consulta gratis al año, descuentos y chequeos para ellos.',
+  'Colmena':'Exámenes con copago $0 en convenio.','Consalud':'Más de 60 cirugías a valor conocido, incluidos parto y cesárea.',
+  'Cruz Blanca':'En Santiago y Reñaca, tus primeros 6 meses como nuevo afiliado.','Nueva Masvida':'Con tu RUT en caja.','Esencial':'Nutricionista sin límite y telemedicina con 10% extra.'};
+Object.entries(DESTACA_CORTO).forEach(([i,c])=>{ if(ISAPRES_INFO[i]) ISAPRES_INFO[i].destaca.c = c; });
+if(ISAPRES_INFO['Colmena'] && ISAPRES_INFO['Colmena'].destacaBlue) ISAPRES_INFO['Colmena'].destacaBlue.c = 'Accidentes traumáticos gratis hasta los 64 años (vigente al 31-03-2027).';
 /* Clínicas de la red de una isapre para la región elegida: primero las de su región, luego las de Santiago */
 function redDe(isapre, region){
   const r = (ISAPRES_INFO[isapre]||{}).red || {rm:[],reg:{}};
@@ -302,11 +308,27 @@ function calcular(){
   });
   // Los 3 primeros: el mejor plan de 3 isapres distintas (mismo orden por puntaje, sin favorecer a ninguna).
   // Después siguen los demás planes en su orden normal ("Ver más").
-  const orden = lista.sort((a,b)=>b.score-a.score), primeros = [], vistas = new Set();
-  // Si la prioridad es libre elección, los 3 primeros deben ser de libre elección (si existen); si faltan, se completa con el resto
+  const orden = lista.sort((a,b)=>b.score-a.score), vistas = new Set();
+  // Candidatos: el mejor plan de cada isapre, en orden de puntaje.
+  // Si la prioridad es libre elección, primero los de libre elección (si existen); si faltan, se completa con el resto.
   const calzaPrio = p => estado.prio !== 'libre' || p.m === 'L';
-  for(const p of orden){ if(primeros.length===3) break; if(calzaPrio(p) && !vistas.has(p.i)){ vistas.add(p.i); primeros.push(p); } }
-  for(const p of orden){ if(primeros.length===3) break; if(!vistas.has(p.i)){ vistas.add(p.i); primeros.push(p); } }
+  const porIsapre = []; for(const p of orden){ if(!vistas.has(p.i)){ vistas.add(p.i); porIsapre.push(p); } }
+  const cand = [...porIsapre.filter(calzaPrio), ...porIsapre.filter(p=>!calzaPrio(p))];
+  // Los 3 que se muestran: el n.º 1 siempre es el de mayor puntaje. Para el 2 y el 3 se toman los siguientes en orden,
+  // pero cuidando que cada uno de los 3 gane al menos una prioridad (que ninguna tarjeta diga "Gana 0").
+  let primeros = cand.slice(0,3);
+  const t7 = siete();
+  buscar: for(let a=1; a<cand.length; a++) for(let b=a+1; b<cand.length; b++){
+    const trio = [cand[0], cand[a], cand[b]];
+    if(calcularGanadas(trio, t7).every(x=>x.n >= 1)){ primeros = trio; break buscar; }
+  }
+  // Orden de las 3 tarjetas en escala: primero la que gana más de tus prioridades (la que elegiste cuenta medio punto extra);
+  // si empatan, manda el puntaje. Así el n.º 1 nunca gana menos que el 2 o el 3.
+  // Si hay menos de 3 isapres con planes en rango, se completa con los siguientes planes por puntaje
+  for(const p of orden){ if(primeros.length >= 3) break; if(!primeros.includes(p)) primeros.push(p); }
+  const gT = calcularGanadas(primeros, t7);
+  const clave = i => gT[i].n + (gT[i].lista.find(x=>x.k===estado.prio && x.si) ? .5 : 0);
+  primeros = primeros.map((p,i)=>({p, k:clave(i), i})).sort((a,b)=> b.k-a.k || a.i-b.i).map(x=>x.p);
   ranking = [...primeros, ...orden.filter(p=>!primeros.includes(p))];
   mostrados = 3; planInteres = null; $('#planSel').hidden = true; PEDIDO = 'Formulario directo'; prepararForm('informe');
   marca('vio_resultados');
@@ -354,7 +376,9 @@ function render(){
     }
     const icoSi = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#0B2545"/><path d="M4.5 8.2l2.2 2.2 4.8-4.8" stroke="#fff" stroke-width="1.8" fill="none"/></svg>';
     const icoNo = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#3A5478" stroke-width="1.4" fill="none"/></svg>';
-    const badge = ix===0 ? `<div class="badge-top badge-mejor">★ Tu mejor plan${G.nombre ? ' · ' + G.nombre : ''}</div>` : (G.nombre ? `<div class="badge-top">${G.nombre}</div>` : '');
+    const icoNeutro = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.5" fill="#3A5478"/></svg>';
+    const ROT = ['Tu mejor plan', 'Segunda opción', 'Tercera opción'];
+    const badge = ix < 3 ? `<div class="badge-top badge-${ix+1}${ix===0?' badge-mejor':''}"><span class="bnum">${ix+1}</span>${ROT[ix]}${G.nombre ? ' · ' + G.nombre : ''}</div>` : '';
     t.innerHTML = `
       ${badge}
       <div class="tk-head">
@@ -368,8 +392,8 @@ function render(){
         <span class="tag-7 ${p.dentro?'dentro':'excede'}">${p.dentro ? 'Cabe en tu 7%: pagas ' + fmt(tope7) : 'Requiere adicional de ' + fmt(p.clp - tope7)}</span>
       </div>
       <div class="tk-sec">
-        <p class="tk-lbl">Gana ${G.n} de tus 4 prioridades</p>
-        <div class="tk-prio">${G.lista.map(x=>`<div class="${x.si?'si':'no'}">${x.si?icoSi:icoNo}${x.txt}</div>`).join('')}</div>
+        <p class="tk-lbl">${G.n ? `Gana ${G.n} de tus 4 prioridades` : 'Tus 4 prioridades en este plan'}</p>
+        <div class="tk-prio">${G.lista.map(x=>`<div class="${x.si?'si':'no'}">${x.si?icoSi:(G.n?icoNo:icoNeutro)}${x.txt}</div>`).join('')}</div>
       </div>
       <div class="tk-sec tk-donde">
         <p class="tk-lbl">Dónde te atiendes</p>
@@ -379,7 +403,7 @@ function render(){
       </div>
       ${destaca ? `<div class="tk-sec">
         <p class="tk-lbl">Lo que destaca de ${p.i}</p>
-        <div class="tk-destaca"><b>${destaca.t}.</b> ${destaca.d}</div>
+        <div class="tk-destaca"><b>${destaca.t}.</b> ${destaca.c || destaca.d}</div>
         <button type="button" class="tk-benef" onclick="abrirBeneficios(${ix})"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="7" width="15" height="10.5" rx="1.5" fill="none" stroke="#0B2545" stroke-width="1.6"/><path d="M2.5 10.5h15M10 7v10.5M10 7c-1.5-3.5-5.5-3.5-5 0M10 7c1.5-3.5 5.5-3.5 5 0" fill="none" stroke="#0B2545" stroke-width="1.6"/></svg><span>Ver los ${nBenef} beneficios de ${p.i}</span><span class="flecha">›</span></button>
       </div>` : ''}
       <div class="tk-datos2"><span>Tope anual <b>${p.t ? p.t.toLocaleString('es-CL')+' UF' : 'sin tope'}</b></span>${p.z>20 ? `<span><b>${p.z.toLocaleString('es-CL')}</b> personas lo tienen</span>` : ''}</div>
