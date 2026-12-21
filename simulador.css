@@ -19,6 +19,10 @@ input:focus,select:focus{border-color:var(--verde);outline:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chip{border:1.5px solid var(--linea);background:#fff;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--tinta)}
 .chip.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.prio-exp{margin:12px 0 0;background:#DCEEF8;color:var(--tinta);border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.45}
+.prio-exp.anim{animation:prioExp .25s ease-out}
+@keyframes prioExp{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.prio-exp.anim{animation:none}}
 .cargas-lista{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .carga-row{display:flex;gap:8px;align-items:center}
 .carga-row select{flex:1}
