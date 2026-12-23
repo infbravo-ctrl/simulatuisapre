@@ -13,7 +13,7 @@
 const STI_PIEZAS = {
  "ficha": "<div class=\"ficha\" id=\"simulador\">\n    <div class=\"ficha-head\">\n      <div class=\"t\">Simula tu plan</div>\n      <div class=\"folio\" id=\"folio\">FICHA Nº —</div>\n    </div>\n    <div class=\"aviso-informe\" style=\"background:#DCEEF8;color:var(--tinta);font-size:13.5px;line-height:1.45;padding:10px 22px;border-bottom:1px solid var(--linea)\">Simula en 4 pasos, elige tu plan y recibe tu <b>informe gratis</b> por WhatsApp o correo.</div>\n    <div class=\"pasos\" aria-hidden=\"true\">\n      <div class=\"paso-dot on\" data-p=\"1\"></div><div class=\"paso-dot\" data-p=\"2\"></div><div class=\"paso-dot\" data-p=\"3\"></div><div class=\"paso-dot\" data-p=\"4\"></div>\n    </div>\n\n    <!-- Paso 1: renta -->\n    <div class=\"ficha-body paso\" data-paso=\"1\">\n      <p class=\"paso-num\" style=\"font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:0 0 4px\">Paso 1 de 4</p>\n      <h2>¿Cuál es tu sueldo?</h2>\n      <p class=\"ayuda\">El sueldo antes de descuentos: el imponible de tu liquidación.</p>\n      <label class=\"campo\" for=\"renta\">Sueldo imponible mensual (antes de descuentos)</label>\n      <div class=\"monto-input\"><span class=\"peso\">$</span><input type=\"text\" id=\"renta\" inputmode=\"numeric\" placeholder=\"Ej.: 1.758.244\" autocomplete=\"off\"></div>\n      <div class=\"calc-7\" id=\"calc7\">Tu 7% para salud: <b>—</b></div>\n      <div class=\"nav-pasos\"><button class=\"btn btn-verde\" onclick=\"irPaso(2)\">Continuar →</button></div>\n      <p class=\"mini-nota\">Tu 7% aparece al momento.</p>\n    </div>\n\n    <!-- Paso 2: edad y cargas -->\n    <div class=\"ficha-body paso oculto\" data-paso=\"2\">\n      <p class=\"paso-num\" style=\"font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:0 0 4px\">Paso 2 de 4</p>\n      <h2>¿Quiénes entran al plan?</h2>\n      <p class=\"ayuda\">El precio depende de la edad de cada persona. <b>No te preguntamos tu sexo:</b> desde 2020 no influye en el precio.</p>\n      <label class=\"campo\" for=\"edadTit\">Tu edad</label>\n      <input type=\"text\" id=\"edadTit\" class=\"edad-input\" inputmode=\"numeric\" maxlength=\"2\" placeholder=\"Ej: 38\" autocomplete=\"off\">\n      <label class=\"campo\">Cargas <span class=\"opc\">(opcional: cónyuge, hijos u otras personas)</span></label>\n      <div class=\"cargas-lista\" id=\"cargasLista\"></div>\n      <button class=\"btn btn-fantasma\" type=\"button\" style=\"margin-top:10px\" onclick=\"agregarCarga()\">+ Agregar carga</button>\n      <p class=\"err\" id=\"err2\" role=\"alert\"></p>\n      <div class=\"nav-pasos\"><button class=\"btn btn-fantasma\" onclick=\"irPaso(1)\">← Volver</button><button class=\"btn btn-verde\" onclick=\"irPaso(3)\">Continuar →</button></div>\n      <p class=\"mini-nota\">Precio con la tabla oficial de factores por edad.</p>\n    </div>\n\n    <!-- Paso 3: región -->\n    <div class=\"ficha-body paso oculto\" data-paso=\"3\">\n      <p class=\"paso-num\" style=\"font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:0 0 4px\">Paso 3 de 4</p>\n      <h2>¿En qué región vives?</h2>\n      <p class=\"ayuda\">Mostramos solo planes disponibles en tu región según lo declarado por cada isapre.</p>\n      <label class=\"campo\" for=\"region\">Región</label>\n      <select id=\"region\"></select>\n      <label class=\"campo\">Hoy estás en <span class=\"opc\">(opcional)</span></label>\n      <div class=\"chips\" id=\"prevision\">\n        <button type=\"button\" class=\"chip\" data-v=\"Fonasa\">Fonasa</button>\n        <button type=\"button\" class=\"chip\" data-v=\"Isapre\">Isapre</button>\n        <button type=\"button\" class=\"chip\" data-v=\"No sé\">No sé</button>\n      </div>\n      <div class=\"nav-pasos\"><button class=\"btn btn-fantasma\" onclick=\"irPaso(2)\">← Volver</button><button class=\"btn btn-verde\" onclick=\"irPaso(4)\">Continuar →</button></div>\n      <p class=\"mini-nota\">Datos oficiales y actualizados.</p>\n    </div>\n\n    <!-- Paso 4: prioridad -->\n    <div class=\"ficha-body paso oculto\" data-paso=\"4\">\n      <p class=\"paso-num\" style=\"font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:0 0 4px\">Paso 4 de 4</p>\n      <h2>¿Qué te importa más?</h2>\n      <p class=\"ayuda\">Con esto ordenamos los planes que calzan con tu presupuesto.</p>\n      <div class=\"chips\" id=\"prioridad\">\n        <button class=\"chip on\" data-v=\"hosp\">Mejor cobertura hospitalaria</button>\n        <button class=\"chip\" data-v=\"amb\">Mejor cobertura ambulatoria</button>\n        <button class=\"chip\" data-v=\"precio\">Pagar lo menos posible</button>\n        <button class=\"chip\" data-v=\"libre\">Libre elección de médicos</button>\n      </div>\n      <p class=\"prio-exp\" id=\"prioExp\" aria-live=\"polite\">Que el plan me cubra más si me hospitalizan o me operan.</p>\n      <div class=\"nav-pasos\"><button class=\"btn btn-fantasma\" onclick=\"irPaso(3)\">← Volver</button><button class=\"btn btn-verde\" id=\"btnCalcular\" onclick=\"calcular()\">Ver mis planes →</button></div>\n      <p class=\"mini-nota\">Elige un plan y pide tu informe gratis.</p>\n    </div>\n  </div>",
  "resultados": "<!-- Resultados -->\n<section id=\"resultados\" aria-live=\"polite\">\n  <div class=\"res-head\">\n    <h2>Tus mejores opciones</h2>\n    <p id=\"resSub\"></p>\n    <div class=\"res-meta\" id=\"resMeta\"></div>\n  </div>\n  <div class=\"tickets\" id=\"ticketsWrap\"></div>\n  <div id=\"buscarBox\"></div>\n</section>",
- "asesoria": "<section class=\"asesoria\" id=\"asesoria\">\n  <div class=\"asesoria-card\">\n    <div>\n      <h2>Tu informe gratis, preparado por una persona.</h2>\n      <p>Revisamos el plan que elegiste y te lo enviamos por WhatsApp.</p>\n      <ul>\n        <li>Comparamos las 7 isapres, no trabajamos para ninguna</li>\n        <li>Te decimos también si te conviene quedarte donde estás</li>\n      </ul>\n    </div>\n    <form class=\"lead-form\" id=\"leadForm\" novalidate>\n      <h3>Te enviamos tu informe gratis</h3>\n      <p class=\"sub-f\">Respondemos dentro del día hábil.</p>\n      <div class=\"sin-sim\" id=\"sinSim\">\n        <b>Primero haz tu simulación (1 minuto)</b>\n        Tu informe se prepara con tu renta, tus edades y el plan que elijas.\n        <button type=\"button\" class=\"btn-sim\" id=\"btnSimPrimero\">Simular ahora →</button>\n      </div>\n      <div id=\"leadCampos\" hidden>\n      <div class=\"plan-sel\" id=\"planSel\" hidden></div>\n      <label class=\"campo\" for=\"leadNombre\">Nombre</label>\n      <input type=\"text\" id=\"leadNombre\" autocomplete=\"name\" required>\n      <label class=\"campo\" for=\"leadFono\">WhatsApp</label>\n      <input type=\"tel\" id=\"leadFono\" inputmode=\"tel\" placeholder=\"9 1234 5678\" autocomplete=\"tel\" required>\n      <label class=\"campo\" for=\"leadMail\">Correo (opcional)</label>\n      <input type=\"email\" id=\"leadMail\" autocomplete=\"email\">\n      <label class=\"campo\" for=\"leadClinica\">¿Tienes una clínica de preferencia? <span class=\"opc\">(opcional)</span></label>\n      <input type=\"text\" id=\"leadClinica\" list=\"listaClinicas\" autocomplete=\"off\" placeholder=\"Ej: Clínica Indisa\">\n      <datalist id=\"listaClinicas\"><option value=\"Clínica Alemana\"><option value=\"Clínica Las Condes\"><option value=\"Clínica Santa María\"><option value=\"Clínica Dávila\"><option value=\"Clínica Indisa\"><option value=\"RedSalud\"><option value=\"UC Christus\"><option value=\"Clínica Bupa Santiago\"><option value=\"Clínica Meds\"><option value=\"Clínica Tabancura\"><option value=\"Clínica Vespucio\"><option value=\"Integramédica\"></datalist>\n      <p class=\"ayuda-clinica\">Te decimos si este plan te cubre en esa clínica.</p>\n      <input type=\"text\" id=\"leadWeb\" class=\"hp\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\">\n      <p class=\"falta-poco\" id=\"faltaPoco\" hidden style=\"cursor:pointer;font-weight:600;text-align:center;background:#FFF4CF;color:var(--tinta);border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.4;margin:16px 0 0\">Solo falta pedir tu informe gratis ↓</p>\n      <div style=\"margin-top:16px\"><button type=\"submit\" class=\"btn btn-verde btn-pedir\">Pedir mi informe gratis</button></div>\n      <p class=\"mini-nota\">Una persona del Equipo SimulaTuIsapre revisa tu informe antes de enviártelo.</p>\n      <p class=\"priv\">Al pedir tu informe, aceptas nuestra <a href=\"/privacidad.html\">política de privacidad</a>.</p>\n      </div>\n    </form>\n    <div class=\"lead-form\" id=\"leadDone\" hidden>\n      <h3 id=\"doneTitulo\">¡Listo!</h3>\n      <p class=\"sub-f\">Este es el folio de tu solicitud:</p>\n      <div class=\"folio-box\" id=\"doneFolio\"></div>\n      <p class=\"done-txt\" id=\"doneCuando\"></p>\n      <button type=\"button\" class=\"btn btn-verde\" onclick=\"enviarWhatsApp()\">¿No se envió? Reintentar por WhatsApp</button>\n      <button type=\"button\" class=\"btn-link\" onclick=\"volverASimular()\">← Volver a simular</button>\n    </div>\n  </div>\n</section>",
+ "asesoria": "<section class=\"asesoria\" id=\"asesoria\">\n  <div class=\"asesoria-card\">\n    <div>\n      <h2>Tu informe gratis, preparado por una persona.</h2>\n      <p>Revisamos el plan que elegiste y te lo enviamos por WhatsApp.</p>\n      <ul>\n        <li>Comparamos las 7 isapres, no trabajamos para ninguna</li>\n        <li>Te decimos también si te conviene quedarte donde estás</li>\n      </ul>\n    </div>\n    <form class=\"lead-form\" id=\"leadForm\" novalidate>\n      <h3>Te enviamos tu informe gratis</h3>\n      <p class=\"sub-f\">Respondemos dentro del día hábil.</p>\n      <div class=\"sin-sim\" id=\"sinSim\">\n        <b>Primero haz tu simulación (1 minuto)</b>\n        Tu informe se prepara con tu renta, tus edades y el plan que elijas.\n        <button type=\"button\" class=\"btn-sim\" id=\"btnSimPrimero\">Simular ahora →</button>\n      </div>\n      <div id=\"leadCampos\" hidden>\n      <div class=\"plan-sel\" id=\"planSel\" hidden></div>\n      <label class=\"campo\" for=\"leadNombre\">Nombre</label>\n      <input type=\"text\" id=\"leadNombre\" placeholder=\"Ej: Camila Rojas\" autocomplete=\"name\" required>\n      <label class=\"campo\" for=\"leadFono\">WhatsApp</label>\n      <input type=\"tel\" id=\"leadFono\" inputmode=\"tel\" placeholder=\"Ej: 9 1234 5678\" autocomplete=\"tel\" required>\n      <label class=\"campo\" for=\"leadMail\">¿También por correo? <span class=\"opc\">(opcional)</span></label>\n      <input type=\"email\" id=\"leadMail\" placeholder=\"Ej: nombre@correo.cl\" autocomplete=\"email\">\n      <label class=\"campo\" for=\"leadClinica\">¿Tienes una clínica de preferencia? <span class=\"opc\">(opcional)</span></label>\n      <input type=\"text\" id=\"leadClinica\" list=\"listaClinicas\" autocomplete=\"off\" placeholder=\"Ej: Clínica Indisa\">\n      <datalist id=\"listaClinicas\"><option value=\"Clínica Alemana\"><option value=\"Clínica Las Condes\"><option value=\"Clínica Santa María\"><option value=\"Clínica Dávila\"><option value=\"Clínica Indisa\"><option value=\"RedSalud\"><option value=\"UC Christus\"><option value=\"Clínica Bupa Santiago\"><option value=\"Clínica Meds\"><option value=\"Clínica Tabancura\"><option value=\"Clínica Vespucio\"><option value=\"Integramédica\"></datalist>\n      <p class=\"ayuda-clinica\">Te decimos si este plan te cubre en esa clínica.</p>\n      <input type=\"text\" id=\"leadWeb\" class=\"hp\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\">\n      <p class=\"falta-poco\" id=\"faltaPoco\" hidden style=\"cursor:pointer;font-weight:600;text-align:center;background:#FFF4CF;color:var(--tinta);border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.4;margin:16px 0 0\">Solo falta pedir tu informe gratis ↓</p>\n      <div class=\"pie-pedir\"><button type=\"submit\" class=\"btn btn-verde btn-pedir\">Pedir mi informe gratis</button><p class=\"gratis-linea\"><b>Gratis:</b> no tiene costo, ni ahora ni después.</p></div>\n      <p class=\"mini-nota\" id=\"cuandoForm\"></p>\n      <p class=\"priv\">Al pedir tu informe, aceptas nuestra <a href=\"/privacidad.html\">política de privacidad</a>.</p>\n      </div>\n    </form>\n    <div class=\"lead-form\" id=\"leadDone\" hidden>\n      <h3 id=\"doneTitulo\">¡Listo!</h3>\n      <p class=\"sub-f\">Este es el folio de tu solicitud:</p>\n      <div class=\"folio-box\" id=\"doneFolio\"></div>\n      <p class=\"done-txt\" id=\"doneCuando\"></p>\n      <button type=\"button\" class=\"btn btn-verde\" onclick=\"enviarWhatsApp()\">¿No se envió? Reintentar por WhatsApp</button>\n      <button type=\"button\" class=\"btn-link\" onclick=\"volverASimular()\">← Volver a simular</button>\n    </div>\n  </div>\n</section>",
  "cookies": "<div class=\"cookies\" id=\"avisoCookies\" hidden role=\"region\" aria-label=\"Aviso de cookies\">\n  <span>Usamos cookies para medir nuestros anuncios. <a href=\"/privacidad.html#cookies\">Más info</a></span>\n  <span><button type=\"button\" class=\"ck-no\" id=\"ckNo\">Rechazar</button> <button type=\"button\" class=\"ck-si\" id=\"ckSi\">Aceptar</button></span>\n</div>"
 };
 document.querySelectorAll('[data-sti]').forEach(el=>{ if(STI_PIEZAS[el.dataset.sti]) el.outerHTML = STI_PIEZAS[el.dataset.sti]; });
@@ -290,6 +290,69 @@ function irPaso(n){
   hojaInforme();
 }
 
+/* Isapres donde hoy no hay agente: se muestran igual, con todos sus beneficios, pero nunca como n.º 1.
+   Cuando haya agente, basta con sacarla de esta lista. */
+const SIN_AGENTE = ['Consalud'];
+const PASO_MAX = 0.20;   // "Un paso más": cuánto puede pasarse del 7%
+function esPasoDe(p, base, t7){
+  return base.dentro && !p.dentro && estado.prio !== 'precio' && p.clp - t7 <= t7*PASO_MAX && p.i !== base.i && !SIN_AGENTE.includes(p.i)
+    && p.ch >= base.ch && p.ca >= base.ca - 10 && (estado.prio!=='amb' || p.ca >= base.ca) && (estado.prio!=='libre' || p.m==='L')
+    && mejoras(p, base).length > 0;
+}
+/* Elige las 3 tarjetas juntas. Regla: la n.º 1 nunca gana menos prioridades que la 2, ni la 2 menos que la 3.
+   De cada isapre se muestra siempre su plan de mayor puntaje (nunca uno peor a propósito): si ese plan rompe la regla, entra otra isapre. */
+function elegirTres(orden, t7){
+  const porIsapre = [], vistas = new Set();
+  const calza = p => estado.prio !== 'libre' || p.m === 'L';
+  for(const p of [...orden.filter(calza), ...orden.filter(p=>!calza(p))]) if(!vistas.has(p.i)){ vistas.add(p.i); porIsapre.push(p); }
+  const conAgente = orden.filter(p=>!SIN_AGENTE.includes(p.i)), hay7 = conAgente.some(p=>p.dentro);
+  return buscarTrio(recomendables(orden).slice(0,25), true) || buscarTrio(recomendables(orden).slice(0,25), false)
+      || buscarTrio(conAgente.filter(p=>p.dentro || !hay7).slice(0,80), false) || porGanadas();
+
+  function porGanadas(){   // último recurso: 3 isapres con agente, ordenadas por cuántas prioridades ganan
+    const l = porIsapre.filter(p=>!SIN_AGENTE.includes(p.i)).slice(0,3), g = calcularGanadas(l, t7);
+    return l.map((p,i)=>({p, n:g[i].n, d:p.dentro?1:0, i})).sort((a,b)=> b.n-a.n || b.d-a.d || a.i-b.i).map(x=>x.p);
+  }
+
+  function buscarTrio(unos, estricto){
+  let top = null;
+  for(const uno of unos){
+    const pasos = orden.filter(p=>esPasoDe(p, uno, t7)).sort((a,b)=> (b.score-b.clp/t7*40) - (a.score-a.clp/t7*40)).slice(0,8);
+    for(const dos of porIsapre){
+      if(dos.i === uno.i) continue;
+      for(const tres of [...pasos, ...porIsapre]){
+        if(tres.i === uno.i || tres.i === dos.i) continue;
+        const g = calcularGanadas([uno,dos,tres], t7), n = g.map(x=>x.n);
+        if(n[0] < n[1] || n[0] < n[2] || (estricto && n[1] < n[2])) continue;
+        const nota = uno.score*3 + dos.score + tres.score + (pasos.includes(tres) ? 40 : 0)
+          + (g[0].lista.find(x=>x.k===estado.prio).si ? 40 : 0) + (n[2] ? 25 : 0);
+        if(!top || nota > top.nota) top = {nota, t:[uno,dos,tres]};
+      }
+    }
+  }
+  return top && top.t;
+  }
+}
+/* Planes que pueden ser la recomendada: con agente, dentro del 7% si hay, y los mejores en la prioridad elegida */
+function recomendables(orden){
+  let l = orden.filter(p=>!SIN_AGENTE.includes(p.i));
+  if(l.some(p=>p.dentro)) l = l.filter(p=>p.dentro);
+  if(estado.prio==='libre' && l.some(p=>p.m==='L')) l = l.filter(p=>p.m==='L');
+  const k = {hosp:'ch', amb:'ca'}[estado.prio], otra = {hosp:'ca', amb:'ch'}[estado.prio];
+  if(k){
+    const buenos = l.filter(p=>p[otra] >= 70); if(buenos.length) l = buenos;   // que no descuide la otra cobertura
+    const max = Math.max(...l.map(p=>p[k])); l = l.filter(p=>p[k] === max);
+  }
+  return l;   // ya viene ordenado por puntaje
+}
+function mejoras(p, base){
+  const m = [], T = x => x.t || Infinity, uf = x => x.t ? x.t.toLocaleString('es-CL')+' UF' : 'sin tope';
+  if(T(p) >= T(base) + 1500) m.push(`tope anual de ${uf(p)}, en vez de ${uf(base)}`);
+  if(p.ch > base.ch) m.push(`hospitalización al ${p.ch}%, en vez de ${base.ch}%`);
+  if(p.ca > base.ca) m.push(`consultas al ${p.ca}%, en vez de ${base.ca}%`);
+  return m;
+}
+
 /* Motor de comparación: precio total = plan (base × factores) + GES (prima × personas) */
 function calcular(){
   estado.region = +$('#region').value;
@@ -305,6 +368,12 @@ function calcular(){
   let lista = enRegion.filter(p => p.clp <= tope7*1.6);
   if(lista.length < 12) lista = [...enRegion].sort((a,b)=>a.clp-b.clp).slice(0,12);
 
+  // Si en ese rango quedan pocas isapres, se suma el plan más económico de cada isapre que falta
+  if(new Set(lista.map(p=>p.i)).size < 5){
+    const hay = new Set(lista.map(p=>p.i));
+    for(const p of [...enRegion].sort((a,b)=>a.clp-b.clp)) if(!hay.has(p.i)){ hay.add(p.i); lista.push(p); }
+  }
+
   const norm = (v,min,max)=> max>min ? (v-min)/(max-min) : 0;
   // Lo que el cliente paga sobre su 7% (por ley nunca paga menos que su 7%)
   const adic = p => Math.max(0, p.clp - tope7), aMax = Math.max(...lista.map(adic));
@@ -316,33 +385,18 @@ function calcular(){
     if(estado.prio==='precio') s = p.dentro ? 150 + (p.ch+p.ca)*0.5 : (1-norm(adic(p),0,aMax))*120 + (p.ch+p.ca)*0.1;
     if(estado.prio==='libre')  s = (p.m==='L'?60:0) + p.ch*0.7 + p.ca*0.5;
     s += p.dentro ? 18 : 0;
-    s += Math.min(Math.log10((p.z||0)+1)*6, 18);      // señal social: cotizantes vigentes reales
+    s += Math.min(p.t || 10000, 10000)/10000*30;      // tope anual: mientras más alto, más protege (hasta 30 puntos)
     s -= norm(adic(p),0,aMax)*12;                     // solo castiga lo que pagaría sobre su 7%
     p.score = s;
   });
-  // Los 3 primeros: el mejor plan de 3 isapres distintas (mismo orden por puntaje, sin favorecer a ninguna).
-  // Después siguen los demás planes en su orden normal ("Ver más").
-  const orden = lista.sort((a,b)=>b.score-a.score), vistas = new Set();
-  // Candidatos: el mejor plan de cada isapre, en orden de puntaje.
-  // Si la prioridad es libre elección, primero los de libre elección (si existen); si faltan, se completa con el resto.
-  const calzaPrio = p => estado.prio !== 'libre' || p.m === 'L';
-  const porIsapre = []; for(const p of orden){ if(!vistas.has(p.i)){ vistas.add(p.i); porIsapre.push(p); } }
-  const cand = [...porIsapre.filter(calzaPrio), ...porIsapre.filter(p=>!calzaPrio(p))];
-  // Los 3 que se muestran: el n.º 1 siempre es el de mayor puntaje. Para el 2 y el 3 se toman los siguientes en orden,
-  // pero cuidando que cada uno de los 3 gane al menos una prioridad (que ninguna tarjeta diga "Gana 0").
-  let primeros = cand.slice(0,3);
-  const t7 = siete();
-  buscar: for(let a=1; a<cand.length; a++) for(let b=a+1; b<cand.length; b++){
-    const trio = [cand[0], cand[a], cand[b]];
-    if(calcularGanadas(trio, t7).every(x=>x.n >= 1)){ primeros = trio; break buscar; }
+  // Las 3 tarjetas: planes de 3 isapres distintas. Preferencia declarada en preguntas frecuentes:
+  // la recomendada (n.º 1) es siempre de una isapre donde podemos acompañar a la persona en el cambio.
+  const orden = lista.sort((a,b)=>b.score-a.score), t7 = siete();
+  let primeros = elegirTres(orden, t7);
+  if(primeros.length < 3 || SIN_AGENTE.includes(primeros[0].i)){   // muy pocos planes en rango: se completa con lo que haya
+    const alt = orden.find(p=>!SIN_AGENTE.includes(p.i)) || enRegion.filter(p=>!SIN_AGENTE.includes(p.i)).sort((a,b)=>a.clp-b.clp)[0];
+    primeros = [...new Set([alt, ...primeros, ...orden].filter(Boolean))].slice(0,3);
   }
-  // Orden de las 3 tarjetas en escala: primero la que gana más de tus prioridades (la que elegiste cuenta medio punto extra);
-  // si empatan, manda el puntaje. Así el n.º 1 nunca gana menos que el 2 o el 3.
-  // Si hay menos de 3 isapres con planes en rango, se completa con los siguientes planes por puntaje
-  for(const p of orden){ if(primeros.length >= 3) break; if(!primeros.includes(p)) primeros.push(p); }
-  const gT = calcularGanadas(primeros, t7);
-  const clave = i => gT[i].n + (gT[i].lista.find(x=>x.k===estado.prio && x.si) ? .5 : 0);
-  primeros = primeros.map((p,i)=>({p, k:clave(i), i})).sort((a,b)=> b.k-a.k || a.i-b.i).map(x=>x.p);
   ranking = [...primeros, ...orden.filter(p=>!primeros.includes(p))];
   mostrados = 3; planInteres = null; $('#planSel').hidden = true; PEDIDO = 'Formulario directo'; prepararForm('informe');
   marca('vio_resultados');
@@ -361,7 +415,7 @@ function render(){
   ranking.forEach(p=>{ p.plan = p.pb*f*UF; p.ges = (GES[p.i]||0)*g.length*UF; p.clp = p.plan+p.ges; p.dentro = p.clp <= tope7; });
   const nCaben = ranking.filter(p=>p.dentro).length;
   $('#resSub').textContent = nCaben
-    ? `Con una renta de ${fmt(estado.renta)} tu 7% para salud es ${fmt(tope7)}. ${nCaben.toLocaleString('es-CL')} planes caben en tu 7% en tu región; te mostramos los mejor evaluados según tu prioridad. Por ley, si un plan cuesta menos que tu 7%, igual pagas tu 7% y la diferencia se usa para mejorar el plan.`
+    ? `Con una renta de ${fmt(estado.renta)} tu 7% para salud es ${fmt(tope7)}. ${nCaben.toLocaleString('es-CL')} planes caben en tu 7% en tu región; te mostramos 3, de isapres distintas, según tu prioridad. Por ley, si un plan cuesta menos que tu 7%, igual pagas tu 7% y la diferencia se usa para mejorar el plan.`
     : `Con una renta de ${fmt(estado.renta)} tu 7% para salud es ${fmt(tope7)}. Para tu grupo familiar ningún plan de tu región cabe solo con el 7%: te mostramos los más convenientes y cuánto adicional requieren. Un asesor puede ayudarte a evaluar si te conviene una isapre o Fonasa con seguro complementario.`;
   $('#resMeta').textContent = `${g.length} ${g.length===1?'persona':'personas'} · factor ${coma(f)} (Tabla Única de Factores) · UF ${fmt(UF)} · Precios con prima GES incluida · Fuente: Superintendencia de Salud, ${PLANES_DATA.periodo}`;
   const tres = ranking.slice(0,3);
@@ -391,8 +445,9 @@ function render(){
     const icoSi = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#0B2545"/><path d="M4.5 8.2l2.2 2.2 4.8-4.8" stroke="#fff" stroke-width="1.8" fill="none"/></svg>';
     const icoNo = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#3A5478" stroke-width="1.4" fill="none"/></svg>';
     const icoNeutro = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.5" fill="#3A5478"/></svg>';
-    const ROT = ['Tu mejor plan', 'Segunda opción', 'Tercera opción'];
-    const badge = ix < 3 ? `<div class="badge-top badge-${ix+1}${ix===0?' badge-mejor':''}"><span class="bnum">${ix+1}</span>${ROT[ix]}${G.nombre ? ' · ' + G.nombre : ''}</div>` : '';
+    const esPaso = ix===2 && esPasoDe(p, ranking[0], tope7);
+    const ROT = ['Te recomendamos', 'Segunda opción', esPaso ? 'Un paso más' : 'Tercera opción'];
+    const badge = ix < 3 ? `<div class="badge-top badge-${ix+1}${ix===0?' badge-mejor':''}"><span class="bnum">${ix+1}</span>${ROT[ix]}${esPaso ? ` · +${fmt(p.clp - tope7)} al mes` : G.nombre ? ' · ' + G.nombre : ''}</div>` : '';
     t.innerHTML = `
       ${badge}
       <div class="tk-head">
@@ -401,9 +456,10 @@ function render(){
         <div class="tk-cod">Código Superintendencia: ${p.c}</div>
       </div>
       <div class="tk-precio">
-        <div class="clp">${fmt(p.clp)}<small> /mes aprox.</small></div>
-        <div class="desglose">Plan <b>${fmt(p.plan)}</b> + GES <b>${fmt(p.ges)}</b></div>
-        <span class="tag-7 ${p.dentro?'dentro':'excede'}">${p.dentro ? 'Cabe en tu 7%: pagas ' + fmt(tope7) : 'Requiere adicional de ' + fmt(p.clp - tope7)}</span>
+        <div class="clp">${fmt(Math.max(p.clp, tope7))}<small> al mes</small></div>
+        <span class="tag-7 ${p.dentro?'dentro':'excede'}">${p.dentro ? 'Es tu 7%: no agregas nada' : `Tu 7% + ${fmt(p.clp - tope7)}`}</span>
+        <div class="desglose">${p.clp < tope7 - 1 ? `Valor del plan <b>${fmt(p.clp)}</b>: la diferencia mejora tu plan` : `Plan <b>${fmt(p.plan)}</b> + GES <b>${fmt(p.ges)}</b>`}</div>
+        ${esPaso ? `<p class="tk-paso"><b>Qué ganas:</b> ${mejoras(p, ranking[0]).join(' y ')}.</p>` : ''}
       </div>
       <div class="tk-sec">
         <p class="tk-lbl">${G.n ? `Gana ${G.n} de tus 4 prioridades` : 'Tus 4 prioridades en este plan'}</p>
@@ -413,7 +469,7 @@ function render(){
         <p class="tk-lbl">Dónde te atiendes</p>
         <div class="tk-donde-t">${dondeTit}</div>
         ${dondeSub ? `<div class="tk-donde-s">${dondeSub}</div>` : ''}
-        <button type="button" class="tk-link" onclick="pedir(${ix},'clinicas')">Ver más clínicas →</button>
+        <button type="button" class="tk-link" onclick="abrirClinicas(${ix})">Ver más clínicas →</button>
       </div>
       ${destaca ? `<div class="tk-sec">
         <p class="tk-lbl">Lo que destaca de ${p.i}</p>
@@ -428,7 +484,7 @@ function render(){
     w.appendChild(t);
   });
   const bb = $('#buscarBox');
-  if(bb) bb.innerHTML = ranking.length ? `<div class="buscar-box"><div><div class="bb-t">¿Ya tienes una clínica favorita?</div><div class="bb-s">${nCaben ? `Entre los ${nCaben.toLocaleString('es-CL')} planes que caben en tu 7%, te buscamos` : 'Revisamos los planes de tu región y te buscamos'} los mejores para atenderte ahí, y te los enviamos en tu informe gratis.</div></div><button type="button" class="bb-btn" onclick="buscarPorClinica()">Buscar por mi clínica →</button></div>` : '';
+  if(bb) bb.innerHTML = ranking.length ? `<div class="buscar-box cual-box"><div><div class="bb-t">¿Cuál de los 3 te conviene más?</div><div class="bb-s">Una persona de nuestro equipo los compara según tu clínica y te dice cuál elegir y por qué. Gratis: no tiene costo, ni ahora ni después.</div></div><button type="button" class="bb-btn" onclick="pedirComparar()">Quiero mi recomendación gratis</button></div><div class="buscar-box buscar-sec"><div><div class="bb-t">¿Ya tienes una clínica favorita?</div><div class="bb-s">${nCaben ? `Entre los ${nCaben.toLocaleString('es-CL')} planes que caben en tu 7%, te buscamos` : 'Revisamos los planes de tu región y te buscamos'} los mejores para atenderte ahí, y te los enviamos en tu informe gratis.</div></div><button type="button" class="bb-btn" onclick="buscarPorClinica()">Buscar por mi clínica →</button></div>` : '';
   if(!ranking.length){
     w.innerHTML = '<p style="color:var(--gris)">Con ese presupuesto no encontramos planes individuales en tu región dentro de un rango razonable. Fonasa más un seguro complementario puede ser tu mejor opción — pide la asesoría gratuita y lo vemos contigo, sin costo.</p>';
   }
@@ -483,16 +539,16 @@ function calcularGanadas(tres, tope7){
     const l = [
       {k:'hosp',   si: p.ch === maxH, txt:`Hospitalización ${p.ch}%`},
       {k:'amb',    si: p.ca === maxA, txt:`Consultas ${p.ca}%`},
-      {k:'precio', si: cabe || menor,  txt: cabe ? 'Solo tu 7%' : 'Menor adicional'},
+      {k:'precio', si: cabe || menor,  txt: cabe ? 'Solo tu 7%' : menor ? 'Menor adicional' : `+${fmt(adic(p))} al mes`},
       {k:'libre',  si: libre,          txt: libre ? 'Libre elección' : (p.m==='C' ? 'Plan cerrado' : 'Red preferente')}
     ];
     return {lista:l, n:l.filter(x=>x.si).length};
   });
   const NOMBRES = {hosp:'Máximo respaldo', amb:'Para el día a día', precio:'Solo tu 7%', libre:'Tú eliges dónde'};
-  const maxN = Math.max(...res.map(r=>r.n)), usados = new Set();
+  const maxN = Math.max(...res.map(r=>r.n)), solo = res.filter(r=>r.n===maxN).length === 1, usados = new Set();
   const orden = [estado.prio, 'hosp', 'amb', 'libre', 'precio'];
   res.forEach((r,i)=>{
-    if(r.n >= 3 && r.n === maxN && !usados.has('completo')){ r.nombre = 'El más completo'; usados.add('completo'); return; }
+    if(i === 0 && r.n >= 3 && r.n === maxN && solo){ r.nombre = 'El más completo'; usados.add('completo'); return; }
     const k = orden.find(k=> r.lista.find(x=>x.k===k && x.si) && !usados.has(k));
     if(k){ r.nombre = NOMBRES[k]; usados.add(k); } else r.nombre = '';
   });
@@ -543,34 +599,39 @@ function cerrarBeneficios(){ const m = $('#stiBenef'); if(m){ m.hidden = true; }
 /* ─── Solicitud: 4 caminos al formulario. MODO y PEDIDO dicen desde dónde pidió ─── */
 let planInteres = null, ultimoMensaje = '', ultimoNombre = '', MODO = 'informe', PEDIDO = 'Formulario directo';
 const TEXTOS_FORM = {
-  informe:  {h:'Te enviamos tu informe gratis', s:'Respondemos dentro del día hábil.', b:'Pedir mi informe gratis', c:'¿Tienes una clínica de preferencia? <span class="opc">(opcional)</span>'},
-  quiero:   {h:'¡Buena elección! Avancemos con tu plan', s:'Te escribimos por WhatsApp para confirmar que el plan sigue disponible y darte los pasos para cambiarte. Junto con eso te llega tu informe gratis.', b:'Quiero este plan', c:'¿Tienes una clínica de preferencia? <span class="opc">(opcional)</span>'},
-  clinicas: {h:'Todas las clínicas donde te atiendes con este plan', s:'', b:'Pedir mi informe gratis', c:'¿Tienes una clínica de preferencia? <span class="opc">(opcional)</span>'},
-  buscar:   {h:'Te buscamos el mejor plan en tu clínica', s:'Buscamos entre todos los planes de tu región los que te cubren en esa clínica y te enviamos los mejores en tu informe gratis.', b:'Pedir mi informe gratis', c:'Tu clínica'}
+  informe:  {h:'Tu informe gratis de este plan', s:'Lo prepara una persona del Equipo SimulaTuIsapre.', b:'Enviarme mi informe gratis', c:'¿Dónde te quieres atender? <span class="opc">(opcional)</span>'},
+  quiero:   {h:'¡Buena elección! Avancemos con tu plan', s:'Te escribimos por WhatsApp para confirmar que el plan sigue disponible y darte los pasos para cambiarte. Junto con eso te llega tu informe gratis.', b:'Quiero este plan', c:'¿Dónde te quieres atender? <span class="opc">(opcional)</span>'},
+  clinicas: {h:'Tu informe gratis de este plan', s:'', b:'Enviarme mi informe gratis', c:'¿Dónde te quieres atender? <span class="opc">(opcional)</span>'},
+  comparar: {h:'¿Cuál de los 3 te conviene más?', s:'', b:'Enviarme mi recomendación gratis', c:'¿Dónde te quieres atender? <span class="opc">(opcional)</span>'},
+  buscar:   {h:'Te buscamos el mejor plan en tu clínica', s:'Buscamos entre todos los planes de tu región los que te cubren en esa clínica y te enviamos los mejores en tu informe gratis.', b:'Enviarme mi informe gratis', c:'Tu clínica'}
 };
 function prepararForm(modo){
   MODO = modo;
   const T = TEXTOS_FORM[modo], f = $('#leadForm');
   f.querySelector('h3').textContent = T.h;
   let s = T.s;
-  if(modo==='clinicas' && planInteres) s = `Te enviamos la lista completa de la red ${planInteres.i} y cuánto te cubre este plan en cada clínica, en tu informe gratis.`;
+  if(modo==='clinicas' || modo==='comparar') s = 'Lo prepara una persona del Equipo SimulaTuIsapre.';
   f.querySelector('.sub-f').textContent = s;
   f.querySelector('.btn-pedir').textContent = T.b;
   f.querySelector('label[for="leadClinica"]').innerHTML = T.c;
   const ay = f.querySelector('.ayuda-clinica'); if(ay) ay.textContent = modo==='buscar' ? 'Te decimos qué planes te cubren mejor ahí.' : 'Te decimos cuánto te cubre este plan en esa clínica.';
   // Chips de clínicas: las de la red del plan (o de todas las isapres, si busca por clínica), primero las de su región
   let cl = [];
-  if(modo==='buscar'){
+  if(modo==='buscar' || modo==='comparar'){
     const isas = Object.keys(ISAPRES_INFO);
     isas.forEach(i=> cl.push(...redDe(i, estado.region).region));
     isas.forEach(i=> cl.push(...redDe(i, estado.region).rm));
   } else if(planInteres){ const r = redDe(planInteres.i, estado.region); cl = [...r.region, ...r.rm]; }
-  cl = [...new Set(cl)].slice(0, modo==='buscar' ? 10 : 8);
+  cl = [...new Set(cl)].slice(0, modo==='buscar' ? 10 : 6);
   let ch = $('#chipsClinica');
   if(!ch){ ch = document.createElement('div'); ch.id='chipsClinica'; ch.className='chips chips-clinica'; $('#leadClinica').insertAdjacentElement('afterend', ch); }
-  ch.innerHTML = cl.map(c=>`<button type="button" class="chip">${c}</button>`).join('');
-  ch.onclick = e=>{ const b = e.target.closest('.chip'); if(!b) return; $('#leadClinica').value = b.textContent; [...ch.children].forEach(x=>x.classList.toggle('on', x===b)); };
+  ch.innerHTML = cl.map(c=>`<button type="button" class="chip">${c}</button>`).join('') + (cl.length && modo!=='buscar' ? '<button type="button" class="chip" data-otra>Otra</button>' : '');
+  const pf = $('#pedForm'); if(pf) pf.classList.remove('otra');
+  ch.onclick = e=>{ const b = e.target.closest('.chip'); if(!b) return;
+    const otra = 'otra' in b.dataset; if($('#pedForm')) $('#pedForm').classList.toggle('otra', otra);
+    $('#leadClinica').value = otra ? '' : b.textContent; if(otra) $('#leadClinica').focus(); muestraInforme(); [...ch.children].forEach(x=>x.classList.toggle('on', x===b)); };
   ch.hidden = !cl.length;
+  muestraInforme();
 }
 function pedir(ix, modo, desde){
   cerrarBeneficios();
@@ -580,22 +641,100 @@ function pedir(ix, modo, desde){
   marca('me_interesa');
   if(modo==='quiero') marca('quiero_plan');
   if(modo==='clinicas') marca('abrio_clinicas');
-  prepararForm(modo);
   mostrarPlanSel();
-  $('#leadForm').hidden = false; $('#leadDone').hidden = true;
-  $('#asesoria').scrollIntoView({behavior:'smooth'});
-  $('#leadNombre').focus({preventScroll:true});
-  esperarFaltaPoco();
+  abrirPedido(modo);
 }
 function pedirInforme(ix){ pedir(ix, 'informe'); }   // compatibilidad
 function buscarPorClinica(){
   planInteres = null; $('#planSel').hidden = true;
   PEDIDO = 'Buscar por mi clínica';
   marca('buscar_clinica');
-  prepararForm('buscar');
+  abrirPedido('buscar');
+}
+function pedirComparar(){
+  planInteres = null; $('#planSel').hidden = true;
+  PEDIDO = '¿Cuál de los 3 me conviene?';
+  marca('pidio_comparar');
+  abrirPedido('comparar');
+}
+
+/* ─── Ventana del pedido: se abre sobre los planes; al cerrarla, la persona sigue donde estaba.
+   Paso 1 (solo "Ver más clínicas"): las clínicas. Paso 2: el formulario, que es el mismo de la página. ─── */
+let pedidoIx = 0, focoAntes = null;
+function ventanaPedido(){
+  let m = $('#stiPedido'); if(m) return m;
+  m = document.createElement('div'); m.id = 'stiPedido'; m.className = 'benef-fondo'; m.hidden = true;
+  m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-labelledby','pedTit');
+  m.innerHTML = `<div class="benef-hoja"><div class="benef-asa" aria-hidden="true"></div>
+    <div class="benef-cab"><div><div class="tk-isapre" id="pedSup"></div><h3 id="pedTit"></h3><p id="pedSub"></p></div>
+      <button type="button" class="benef-x" aria-label="Cerrar y volver a mis planes" onclick="cerrarPedido()"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#0B2545" stroke-width="2"/></svg></button></div>
+    <div class="ped-clin" id="pedClin"></div>
+    <div class="ped-form" id="pedForm"></div></div>`;
+  m.addEventListener('click', e=>{ if(e.target === m) cerrarPedido(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !m.hidden) cerrarPedido(); });
+  document.body.appendChild(m);
+  return m;
+}
+function mostrarVentana(){ const m = ventanaPedido(); if(m.hidden) focoAntes = document.activeElement; m.hidden = false; document.body.style.overflow = 'hidden'; return m; }
+function cerrarPedido(){
+  const m = $('#stiPedido'); if(!m || m.hidden) return;
+  m.hidden = true; document.body.style.overflow = '';
+  clearTimeout(timerFaltaPoco); limpiarFalta();
+  const casa = $('.asesoria-card'); casa.append($('#leadForm'), $('#leadDone'));   // el formulario vuelve a su lugar en la página
+  if(!$('#leadDone').hidden){ $('#leadDone').hidden = true; $('#leadForm').hidden = false; }
+  if(focoAntes && focoAntes.isConnected) focoAntes.focus({preventScroll:true});
+}
+function abrirClinicas(ix){
+  cerrarBeneficios(); pedidoIx = ix; planInteres = ranking[ix];
+  $('#leadClinica').value = '';
+  const p = ranking[ix], r = redDe(p.i, estado.region), nomReg = (REGIONES.find(x=>x.i===estado.region)||{}).n || '';
+  mostrarVentana();
+  $('#pedForm').hidden = true; $('#pedClin').hidden = false;
+  $('#pedSup').textContent = p.n; $('#pedTit').textContent = `Dónde te atiendes con ${p.i}`;
+  $('#pedSub').textContent = '¿En cuál te quieres atender?';
+  const grupoCl = (t, l) => l.length ? `<p class="tk-lbl">${t}</p><div class="chips">${l.map(c=>`<button type="button" class="chip">${c}</button>`).join('')}</div>` : '';
+  $('#pedClin').innerHTML = `<div class="ped-cuerpo">${estado.region===13 ? '' : grupoCl('En '+nomReg, r.region)}${grupoCl('En Santiago', r.rm)}
+      <div class="ped-preg"><b id="pedPreg" aria-live="polite"></b><span>Lo revisamos en el contrato del plan y te lo enviamos gratis por WhatsApp.</span></div></div>
+    <div class="ped-pie"><button type="button" class="btn btn-verde" id="pedSaber">Quiero saberlo gratis →</button></div>`;
+  const preg = ()=>{ const c = $('#leadClinica').value; $('#pedPreg').textContent = c ? `¿Cuánto te cubre este plan en ${c}?` : '¿Cuánto te cubre este plan en cada clínica?'; };
+  preg();
+  $('#pedClin').onclick = e=>{
+    if(e.target.closest('#pedSaber')){ pedir(pedidoIx, 'clinicas'); return; }
+    const b = e.target.closest('.chip'); if(!b) return;
+    const ya = b.classList.contains('on');
+    $('#pedClin').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x===b && !ya));
+    $('#leadClinica').value = ya ? '' : b.textContent; preg();
+    if(!ya) marca('eligio_clinica');
+  };
+  marca('abrio_clinicas');
+}
+function abrirPedido(modo){
+  const elegida = modo==='clinicas' && $('#leadClinica').value;
+  if(modo!=='clinicas') $('#leadClinica').value = '';
+  mostrarVentana();
+  $('#pedClin').hidden = true; $('#pedForm').hidden = false;
+  $('#pedForm').append($('#leadForm'), $('#leadDone'));
   $('#leadForm').hidden = false; $('#leadDone').hidden = true;
-  $('#asesoria').scrollIntoView({behavior:'smooth'});
-  setTimeout(()=>$('#leadClinica').focus({preventScroll:true}), 400);
+  prepararForm(modo);
+  $('#pedSup').textContent = planInteres ? `${planInteres.i} · ${planInteres.n}` : '';
+  $('#pedTit').textContent = $('#leadForm h3').textContent; $('#pedSub').textContent = $('#leadForm .sub-f').textContent;
+  $('#pedForm').classList.toggle('con-clinica', !!elegida);
+  $('#pedForm').classList.toggle('busca', modo==='buscar');
+  $('#pedForm').scrollTop = 0;
+  setTimeout(()=>{ const c = $(modo==='buscar' ? '#leadClinica' : '#leadNombre'); c.focus({preventScroll:true}); }, 80);
+  esperarFaltaPoco();
+}
+/* Muestra de lo que recibe: se arma con lo que la persona eligió. Sin cifras que aún no están revisadas. */
+function muestraInforme(){
+  const f = $('#leadForm'); if(!f || !ranking.length) return;
+  let d = $('#muestraInf');
+  if(!d){ d = document.createElement('div'); d.id = 'muestraInf'; $('#planSel').insertAdjacentElement('afterend', d); }
+  const c = $('#leadClinica').value.trim(), p = planInteres;
+  const l = MODO==='comparar' ? [`Tus 3 planes comparados: ${ranking.slice(0,3).map(x=>x.i).join(', ')}`, c ? `Cuánto te cubre cada uno en ${c}` : 'Cuánto te cubre cada uno en tu clínica', 'Cuál te conviene más y por qué']
+    : MODO==='buscar' ? [c ? `Los planes que mejor te cubren en ${c}` : 'Los planes que mejor te cubren en tu clínica', 'Cuánto pagarías al mes', 'Tus beneficios como afiliado']
+    : [c ? `Cuánto te cubre en ${c}` : 'Cuánto te cubre en cada clínica', 'Qué pagas al mes y qué incluye', `Tus beneficios como afiliado${p ? ' de '+p.i : ''}`];
+  d.innerHTML = `<div class="mi-cab"><span>Lo que recibes</span><span class="hoja-folio">${FOLIO}</span></div><ul></ul>`;
+  l.forEach(t=>{ const li = document.createElement('li'); li.textContent = t; d.querySelector('ul').appendChild(li); });
 }
 
 /* Avisos "Falta…": cuentan el tiempo SIN escribir (cada tecla reinicia la cuenta, nunca interrumpe a quien escribe).
@@ -654,13 +793,13 @@ function esperarFaltaPoco(){
     const f = queFalta();
     const campo = document.querySelector('.falta-campo');
     if(campo && FALTA[f][0] !== '#' + campo.previousElementSibling.id) limpiarFalta();   // ya llenó el dato que faltaba
-    if(planInteres) esperarFaltaPoco();
+    esperarFaltaPoco();
   });
 });
 function mostrarPlanSel(){
   const p = planInteres; if(!p) return;
   const esMejor = p === ranking[0];
-  $('#planSel').innerHTML = `${esMejor ? '<span style="display:inline-block;background:#FFC83D;color:#0B2545;font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:999px;margin-bottom:6px">★ Tu mejor plan</span>' : 'Plan que elegiste'}<b>${p.i} — ${p.n}</b>${fmt(p.clp)} al mes aprox. · ${p.clp < siete() ? `cabe en tu 7%: pagas ${fmt(siete())} y la diferencia mejora tu plan` : p.dentro ? 'cabe en tu 7%' : 'requiere adicional de ' + fmt(p.clp - siete())}`;
+  $('#planSel').innerHTML = `${esMejor ? '<span style="display:inline-block;background:#FFC83D;color:#0B2545;font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:999px;margin-bottom:6px">★ Te recomendamos</span>' : 'Plan que elegiste'}<b>${p.i} — ${p.n}</b>${fmt(p.clp)} al mes aprox. · ${p.clp < siete() ? `cabe en tu 7%: pagas ${fmt(siete())} y la diferencia mejora tu plan` : p.dentro ? 'cabe en tu 7%' : 'requiere adicional de ' + fmt(p.clp - siete())}`;
   $('#planSel').hidden = false;
 }
 
@@ -673,6 +812,7 @@ function avisosTramo(g){
 function armarMensaje(nombre){
   const L = [];
   L.push(MODO==='quiero' ? `Hola, soy ${nombre}. Quiero contratar el plan que elegí en SimulaTuIsapre.`
+       : MODO==='comparar' ? `Hola, soy ${nombre}. Quiero mi informe gratuito de SimulaTuIsapre: cuál de los 3 planes me conviene más.`
        : MODO==='buscar' ? `Hola, soy ${nombre}. Quiero mi informe gratuito de SimulaTuIsapre: busco el mejor plan en mi clínica.`
        : `Hola, soy ${nombre}. Quiero mi informe gratuito de SimulaTuIsapre.`);
   L.push(`*Folio:* ${FOLIO}`);
@@ -826,6 +966,7 @@ function cuandoRespondemos(){
   return habil && hora>=9 && hora<17 ? 'Te respondemos por WhatsApp en menos de una hora.' : 'Te respondemos por WhatsApp el próximo día hábil.';
 }
 function volverASimular(){
+  cerrarPedido();
   $('#leadDone').hidden = true; $('#leadForm').hidden = false;
   $('#simulador').scrollIntoView({behavior:'smooth'});
 }
@@ -855,7 +996,10 @@ $('#leadForm').addEventListener('submit', e=>{
   $('#doneFolio').textContent = FOLIO;
   $('#doneCuando').textContent = cuandoRespondemos() + ' Si tienes alguna pregunta, escríbela en el mismo WhatsApp.';
   $('#leadForm').hidden = true; $('#leadDone').hidden = false;
+  if($('#stiPedido') && !$('#stiPedido').hidden){ $('#pedSup').textContent = ''; $('#pedTit').textContent = 'Tu solicitud está lista'; $('#pedSub').textContent = ''; }
 });
+
+$('#cuandoForm').textContent = cuandoRespondemos();
 
 /* Hoja del informe: estado inicial (folio) */
 hojaInforme();

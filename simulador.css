@@ -258,3 +258,54 @@ input:focus,select:focus{border-color:var(--verde);outline:none}
 .tk-datos2{padding:9px 18px 2px;font-size:12.5px}
 .tk-cta{padding:10px 18px 16px;gap:8px}
 .tk-cta .btn{padding:11px;font-size:14.5px}
+
+/* ── Ventana del pedido, "Un paso más" y "¿Cuál de los 3?" (23-12-2026) ── */
+.tk-paso{margin:8px 0 0;background:#FFF4CF;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4}
+.tk-precio .tag-7{margin-top:4px}
+.tk-precio .desglose{margin-top:6px;color:var(--gris)}
+.buscar-box.buscar-sec{background:#fff;color:var(--tinta);border:1.5px solid var(--linea);margin-top:14px}
+.buscar-sec .bb-t{font-size:17px}
+.buscar-sec .bb-s{color:var(--gris);font-size:14px}
+.buscar-sec .bb-btn{background:#fff;color:var(--tinta);border:1.5px solid var(--tinta);font-size:15px;padding:12px 18px}
+#stiPedido .benef-hoja{max-height:92vh;max-height:92dvh}
+#stiPedido .benef-cab{padding-bottom:6px}
+#pedSup:empty,#pedSub:empty{display:none}
+#pedSub{margin:3px 0 0;font-size:14px;color:var(--gris);line-height:1.4}
+.ped-clin,.ped-form{display:flex;flex-direction:column;min-height:0}
+.ped-clin[hidden],.ped-form[hidden]{display:none}
+.ped-cuerpo{overflow:auto;padding:6px 22px 14px}
+.ped-cuerpo .tk-lbl{margin-top:10px}
+.ped-cuerpo .chip{min-height:44px}
+.ped-preg{margin-top:16px;background:#FFF4CF;border-radius:12px;padding:12px 14px}
+.ped-preg b{display:block;font-size:16px;line-height:1.3}
+.ped-preg span{display:block;font-size:13.5px;margin-top:4px;color:var(--txt2)}
+.ped-pie{padding:12px 22px 20px;border-top:1px solid var(--linea)}
+.ped-form{overflow:auto}
+.ped-form .lead-form{padding:4px 22px 18px;border-radius:0}
+.ped-form #leadForm h3,.ped-form .sub-f,.ped-form #planSel,.ped-form .ayuda-clinica{display:none}
+#muestraInf{margin-top:8px;border:1px solid var(--linea);background:var(--papel);border-radius:4px 16px 4px 4px;padding:10px 12px}
+.mi-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700}
+#muestraInf ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+#muestraInf li{position:relative;padding-left:22px;font-size:13.5px;line-height:1.4;color:var(--tinta)}
+#muestraInf li::before{content:"";position:absolute;left:0;top:2px;width:15px;height:15px;border-radius:50%;background:var(--tinta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.8 6.2l2 2 4.4-4.4' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") center/11px no-repeat}
+.lead-form input:focus{border-color:var(--tinta);box-shadow:0 0 0 3px rgba(255,200,61,.55);outline:0}
+.pie-pedir{margin-top:16px}
+.gratis-linea{margin:8px 0 0!important;text-align:center;font-size:13.5px!important;color:var(--tinta)!important;max-width:none!important}
+.ped-form .pie-pedir{position:sticky;bottom:0;background:#fff;margin:14px -22px 0;padding:10px 22px;border-top:1px solid var(--linea);z-index:2}
+.ped-form #leadForm{display:flex;flex-direction:column}
+.ped-form #leadForm[hidden]{display:none}
+.ped-form.con-clinica label[for=leadClinica],.ped-form.con-clinica #leadClinica,.ped-form.con-clinica #chipsClinica{display:none}
+.ped-form:not(.busca) #chipsClinica:not([hidden]){margin-top:0}
+.ped-form:not(.busca):not(.otra) #leadClinica{display:none}
+.ped-form.otra #leadClinica{margin-bottom:8px}
+.ped-form.busca #leadCampos{display:flex;flex-direction:column}
+.ped-form.busca #muestraInf{order:-4}
+.ped-form.busca label[for=leadClinica]{order:-3}
+.ped-form.busca #leadClinica{order:-2}
+.ped-form.busca #chipsClinica{order:-1}
+.ped-form .mini-nota,.ped-form .priv{text-align:center;margin-top:8px;font-size:12.5px}
+.buscar-box > div{min-width:0}
+@media(max-width:600px){.buscar-box .bb-btn{width:100%;padding:14px 12px;white-space:normal}}
+.ped-form #leadCampos:not([hidden]){display:flex;flex-direction:column}
+.ped-form label[for=leadMail],.ped-form #leadMail{order:1}
+.ped-form #leadWeb,.ped-form .falta-poco,.ped-form .pie-pedir,.ped-form .mini-nota,.ped-form .priv{order:2}
